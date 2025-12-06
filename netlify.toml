@@ -3,6 +3,9 @@
   functions = "netlify/functions"
   command = "npm install"
 
+[build.environment]
+  NODE_VERSION = "18"
+
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/:splat"
@@ -20,11 +23,9 @@
   ]
 
 [functions]
-  [functions.timeout]
-    external_node_modules = [
-      "module-one",
-      "module-two"
-    ]
+  node_bundler = "esbuild"
+  timeout = 10
+  memory = 1024
 
 [[headers]]
   for = "/*"
@@ -33,4 +34,3 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
-
