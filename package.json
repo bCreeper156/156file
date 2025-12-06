@@ -1,0 +1,30 @@
+{
+  "name": "secure-download-center",
+  "version": "2.0.0",
+  "description": "安全的资源下载中心（支持双验证系统）",
+  "main": "index.js",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build required'",
+    "test": "echo 'No tests specified'"
+  },
+  "dependencies": {
+    "crypto-js": "^4.2.0",
+    "jsonwebtoken": "^9.0.2",
+    "rate-limiter-flexible": "^3.0.10",
+    "mime-types": "^2.1.35",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "download",
+    "security",
+    "verification",
+    "hcaptcha"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
