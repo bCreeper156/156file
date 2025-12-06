@@ -28,7 +28,6 @@
       "module-one",
       "module-two"
     ]
-: exit status 1
 
 [[headers]]
   for = "/*"
@@ -37,4 +36,5 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
 
