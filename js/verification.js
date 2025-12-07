@@ -2,7 +2,7 @@
  * 验证系统核心模块
  * 负责验证逻辑、状态管理和网络请求
  */
-
+if (typeof VerificationSystem === 'undefined') {
 class VerificationSystem {
     constructor() {
         this.verificationState = {
@@ -297,3 +297,4 @@ class VerificationSystem {
         }
     }
 }
+} // end of if undefined

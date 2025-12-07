@@ -1,38 +1,35 @@
-// 修改 script.js，确保在全局作用域中定义回调函数
-document.addEventListener('DOMContentLoaded', () => {
-    // 创建验证系统实例
-    window.verificationSystem = new HCaptchaIntegration();
-    
-    // 确保 hCaptcha 回调函数在全局可访问
-    window.onCaptchaVerified = (token) => {
-        if (window.verificationSystem) {
-            window.verificationSystem.onCaptchaVerified(token);
+// 确保在全局作用域中
+if (typeof window.verificationSystem === 'undefined') {
+    document.addEventListener('DOMContentLoaded', () => {
+        try {
+            // 检查必要的 DOM 元素是否存在
+            const requiredElements = [
+                'accessKey',
+                'verifyBtn',
+                'hcaptchaContainer',
+                'fallbackCaptchaContainer'
+            ];
+            
+            let allElementsExist = true;
+            requiredElements.forEach(id => {
+                if (!document.getElementById(id)) {
+                    console.error(`必需的元素 ${id} 未找到`);
+                    allElementsExist = false;
+                }
+            });
+            
+            if (allElementsExist) {
+                // 创建验证系统实例
+                window.verificationSystem = new HCaptchaIntegration();
+                
+                console.log('验证系统初始化完成');
+            } else {
+                console.error('必需的 DOM 元素缺失，无法初始化验证系统');
+            }
+        } catch (error) {
+            console.error('初始化验证系统时出错:', error);
         }
-    };
-    
-    window.onCaptchaExpired = () => {
-        if (window.verificationSystem) {
-            window.verificationSystem.onCaptchaExpired();
-        }
-    };
-    
-    window.onCaptchaError = () => {
-        if (window.verificationSystem) {
-            window.verificationSystem.onCaptchaError();
-        }
-    };
-    
-    // 如果 hCaptcha 没有加载，自动切换到备用模式
-    setTimeout(() => {
-        if (!window.hcaptcha) {
-            console.warn('hCaptcha 未加载，自动切换到备用模式');
-            window.verificationSystem.switchToFallbackMode();
-        }
-    }, 5000);
-    
-    // 更新最后更新时间
-    const lastUpdate = document.getElementById('lastUpdate');
-    if (lastUpdate) {
-        lastUpdate.textContent = new Date().toISOString().split('T')[0];
-    }
-});
+    });
+} else {
+    console.warn('verificationSystem 已经初始化');
+}

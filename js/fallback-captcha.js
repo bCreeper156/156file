@@ -2,7 +2,7 @@
  * 备用数学验证系统
  * 当 hCaptcha 不可用时，提供数学问题验证
  */
-
+if (typeof FallbackCaptchaSystem === 'undefined') {
 class FallbackCaptchaSystem {
     constructor() {
         this.currentProblem = null;
@@ -306,3 +306,4 @@ class FallbackCaptchaSystem {
 
 // 全局实例
 window.fallbackCaptcha = new FallbackCaptchaSystem();
+} // end of if undefined

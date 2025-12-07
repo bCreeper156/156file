@@ -36,18 +36,13 @@ class HCaptchaIntegration extends VerificationSystem {
 }
     
     init() {
-        // 等待 DOM 完全加载
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => {
-                super.init();
-                this.setupModeSwitchListeners();
-                this.checkHCaptchaLoadStatus();
-            });
-        } else {
-            super.init();
+        super.init();
+        
+        // 延迟执行，确保 DOM 完全加载
+        setTimeout(() => {
             this.setupModeSwitchListeners();
             this.checkHCaptchaLoadStatus();
-        }
+        }, 100);
     }
     
     // 检查 hCaptcha 是否成功加载
@@ -302,5 +297,29 @@ class HCaptchaIntegration extends VerificationSystem {
             !hasInput || 
             !captchaValid || 
             this.verificationState.isVerifying;
+    }
+    setupModeSwitchListeners() {
+        // 检查元素是否存在
+        const switchBtn = document.getElementById('switchCaptchaMode');
+        
+        if (switchBtn) {
+            // 如果 additionalElements 中还没有这个元素，添加它
+            if (!this.additionalElements.switchCaptchaModeBtn) {
+                this.additionalElements.switchCaptchaModeBtn = switchBtn;
+            }
+            
+            // 移除旧的事件监听器（避免重复绑定）
+            const newSwitchBtn = switchBtn.cloneNode(true);
+            switchBtn.parentNode.replaceChild(newSwitchBtn, switchBtn);
+            
+            // 添加新的事件监听器
+            newSwitchBtn.addEventListener('click', () => {
+                this.toggleVerificationMode();
+            });
+            
+            this.additionalElements.switchCaptchaModeBtn = newSwitchBtn;
+        } else {
+            console.warn('切换验证模式按钮未找到，跳过事件绑定');
+        }
     }
 }
