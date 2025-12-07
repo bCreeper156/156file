@@ -9,40 +9,6 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/captcha.css">
     
-    <script>
-        // 预定义 hCaptcha 回调函数
-        window.onCaptchaVerified = function(token) {
-            console.log('hCaptcha 验证成功');
-            if (window.verificationSystem && window.verificationSystem.onCaptchaVerified) {
-                window.verificationSystem.onCaptchaVerified(token);
-            }
-        };
-        
-        window.onCaptchaExpired = function() {
-            console.log('hCaptcha 验证过期');
-            if (window.verificationSystem && window.verificationSystem.onCaptchaExpired) {
-                window.verificationSystem.onCaptchaExpired();
-            }
-        };
-        
-        window.onCaptchaError = function() {
-            console.log('hCaptcha 验证错误');
-            if (window.verificationSystem && window.verificationSystem.onCaptchaError) {
-                window.verificationSystem.onCaptchaError();
-            }
-        };
-    </script>
-
-    <!-- 其他脚本 -->
-    <script src="js/verification.js"></script>
-    <script src="js/hcaptcha-integration.js"></script>
-    <script src="js/fallback-captcha.js"></script>
-    <script src="js/script.js"></script>
-
-    <!-- 最后加载 hCaptcha -->
-    <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
-    <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
-    
     <!-- 图标 -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔒</text></svg>">
 </head>
@@ -225,6 +191,23 @@
 
     <!-- 状态消息 -->
     <div id="statusMessage" class="status-message hidden"></div>
+    
+    <!-- JavaScript 文件（按正确顺序加载） -->
+    
+    <!-- 1. 先加载基础类 -->
+    <script src="js/verification.js"></script>
+    
+    <!-- 2. 再加载依赖 verification.js 的类 -->
+    <script src="js/hcaptcha-integration.js"></script>
+    
+    <!-- 3. 加载独立类 -->
+    <script src="js/fallback-captcha.js"></script>
+    
+    <!-- 4. 最后加载主脚本和 hCaptcha -->
+    <script src="js/script.js"></script>
+    
+    <!-- hCaptcha 脚本放在最后 -->
+    <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 
 </body>
 

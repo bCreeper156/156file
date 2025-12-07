@@ -2,7 +2,14 @@
  * hCaptcha 集成模块
  * 负责 hCaptcha 的初始化和回调处理
  */
-
+if (typeof HCaptchaIntegration === 'undefined') {
+console.error('VerificationSystem 未定义！请确保 verification.js 已加载');
+// 可以尝试定义空的基类作为降级方案
+class VerificationSystem {
+    constructor() {
+        console.warn('使用降级 VerificationSystem');
+    }
+}
 class HCaptchaIntegration extends VerificationSystem {
     constructor() {
         super();
@@ -323,3 +330,4 @@ class HCaptchaIntegration extends VerificationSystem {
         }
     }
 }
+} // end of if undefined
