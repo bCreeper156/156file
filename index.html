@@ -9,8 +9,14 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/captcha.css">
     
-    <!-- hCaptcha 脚本 -->
-    <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+    <!-- 先加载自己的脚本 -->
+    <script src="js/verification.js"></script>
+    <script src="js/hcaptcha-integration.js"></script>
+    <script src="js/fallback-captcha.js"></script>
+    <script src="js/script.js"></script>
+
+<!-- 最后加载 hCaptcha -->
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
     
     <!-- 图标 -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔒</text></svg>">

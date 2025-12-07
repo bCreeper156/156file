@@ -1,24 +1,25 @@
-/**
- * 主入口文件
- * 初始化整个验证系统
- */
-
-// 页面加载后初始化
+// 修改 script.js，确保在全局作用域中定义回调函数
 document.addEventListener('DOMContentLoaded', () => {
     // 创建验证系统实例
     window.verificationSystem = new HCaptchaIntegration();
     
-    // 使 hCaptcha 回调函数在全局可访问
+    // 确保 hCaptcha 回调函数在全局可访问
     window.onCaptchaVerified = (token) => {
-        window.verificationSystem.onCaptchaVerified(token);
+        if (window.verificationSystem) {
+            window.verificationSystem.onCaptchaVerified(token);
+        }
     };
     
     window.onCaptchaExpired = () => {
-        window.verificationSystem.onCaptchaExpired();
+        if (window.verificationSystem) {
+            window.verificationSystem.onCaptchaExpired();
+        }
     };
     
     window.onCaptchaError = () => {
-        window.verificationSystem.onCaptchaError();
+        if (window.verificationSystem) {
+            window.verificationSystem.onCaptchaError();
+        }
     };
     
     // 如果 hCaptcha 没有加载，自动切换到备用模式

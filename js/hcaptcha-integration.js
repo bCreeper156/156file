@@ -7,32 +7,46 @@ class HCaptchaIntegration extends VerificationSystem {
     constructor() {
         super();
         
-        this.additionalElements = {
-            hcaptchaContainer: document.getElementById('hcaptchaContainer'),
-            fallbackCaptchaContainer: document.getElementById('fallbackCaptchaContainer'),
-            fallbackNotice: document.getElementById('fallbackNotice'),
-            captchaModeIndicator: document.getElementById('captchaModeIndicator'),
-            switchCaptchaModeBtn: document.getElementById('switchCaptchaMode'),
-            captchaStatusDot: document.getElementById('captchaStatusDot'),
-            captchaStatusText: document.getElementById('captchaStatusText')
-        };
-        
-        this.verificationState.hcaptchaLoaded = false;
-        this.initHCaptcha();
-    }
+        // 确保元素存在才获取
+    this.additionalElements = {};
+    
+    const elementIds = [
+        'hcaptchaContainer',
+        'fallbackCaptchaContainer', 
+        'fallbackNotice',
+        'captchaModeIndicator',
+        'switchCaptchaMode',  // 注意这里
+        'captchaStatusDot',
+        'captchaStatusText'
+    ];
+    
+    elementIds.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) {
+            // 将 id 转换为属性名（将 switchCaptchaMode 转为 switchCaptchaModeBtn）
+            const propName = id === 'switchCaptchaMode' ? 'switchCaptchaModeBtn' : id;
+            this.additionalElements[propName] = element;
+        } else {
+            console.warn(`元素 ${id} 未找到`);
+        }
+    });
+    
+    this.verificationState.hcaptchaLoaded = false;
+    this.initHCaptcha();
+}
     
     init() {
-        super.init();
-        this.setupModeSwitchListeners();
-        this.checkHCaptchaLoadStatus();
-    }
-    
-    setupModeSwitchListeners() {
-        // 切换验证模式按钮
-        if (this.additionalElements.switchCaptchaModeBtn) {
-            this.additionalElements.switchCaptchaModeBtn.addEventListener('click', () => {
-                this.toggleVerificationMode();
+        // 等待 DOM 完全加载
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                super.init();
+                this.setupModeSwitchListeners();
+                this.checkHCaptchaLoadStatus();
             });
+        } else {
+            super.init();
+            this.setupModeSwitchListeners();
+            this.checkHCaptchaLoadStatus();
         }
     }
     
