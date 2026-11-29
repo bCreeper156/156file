@@ -1,0 +1,95 @@
+/* ============================================================
+   背景图片（壁纸）
+   开启时 <html data-bg="on">，UIStore 注入 --app-bg-image。
+   壁纸铺在 body，主工作区外壳（顶栏/侧栏/底栏/内容区/卡片）
+   以半透明 + backdrop 模糊呈现，形成"壁纸 + 毛玻璃 UI"效果。
+   文字用主题表面色铺底，保证可读性（模糊平滑了图片局部差异）。
+   ============================================================ */
+
+html[data-bg='on'] body {
+  background-color: var(--md-sys-color-surface);
+  /* 顶部先叠一层轻微暗化，缓解文字/控件与壁纸的对比问题 */
+  background-image:
+    linear-gradient(rgba(20, 14, 36, 0.14), rgba(20, 14, 36, 0.14)),
+    var(--app-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* 主工作区不再自己铺纯色，露出下层壁纸 */
+html[data-bg='on'] .app-layout {
+  background-color: transparent;
+}
+
+/* 登录后的独立页面（设置 / 大文件分析 / 预览）同样让壁纸透出 */
+html[data-bg='on'] .settings-page,
+html[data-bg='on'] .analyze-page,
+html[data-bg='on'] .preview-page {
+  background-color: transparent;
+}
+
+/* 外壳条：半透明 + 模糊，透出壁纸 */
+html[data-bg='on'] .topbar,
+html[data-bg='on'] .sidebar,
+html[data-bg='on'] .app-bottom,
+html[data-bg='on'] .toolbar {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-low) 86%,
+    transparent
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* 文件浏览内容区：以半透明毛玻璃面板承载列表，保证文字清晰 */
+html[data-bg='on'] .app-content {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-low) 74%,
+    transparent
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+
+/* 卡片/面板类：统一玻璃化 */
+html[data-bg='on'] .md-card {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-low) 72%,
+    transparent
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+
+html[data-bg='on'] .grid-card {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-low) 78%,
+    transparent
+  );
+}
+
+html[data-bg='on'] .md-card--hover:hover {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container) 78%,
+    transparent
+  );
+}
+
+/* 减少动效偏好：仅保留壁纸，不再模糊，避免耗电/眩晕 */
+@media (prefers-reduced-motion: reduce) {
+  html[data-bg='on'] .topbar,
+  html[data-bg='on'] .sidebar,
+  html[data-bg='on'] .app-bottom,
+  html[data-bg='on'] .toolbar,
+  html[data-bg='on'] .app-content,
+  html[data-bg='on'] .md-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

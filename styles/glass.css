@@ -1,0 +1,412 @@
+/* ============================================================
+   毛玻璃（玻璃质感）效果
+   通过 <html data-glass="on"> 开启，store 注入固定值：
+   --glass-blur: 20px（模糊半径固定）、--glass-alpha: 0%（面板
+   完全通透，容器不再透出底色着色，只做背景模糊）。
+   选择器以 html[data-glass='on'] 前缀提升优先级，覆盖各组件
+   作用域内设置的实色背景（作用域样式为 class + [data-v] 属性，
+   此规则额外含根元素+属性，优先级更高）。
+   ============================================================ */
+
+:root[data-glass='on'] {
+  --glass-blur: 20px; /* 模糊半径固定 20px */
+  --glass-alpha: 0%; /* 面板不透明度固定 0：仅背景模糊，无底色 */
+}
+
+:root[data-glass='on'] .sidebar,
+:root[data-glass='on'] .topbar,
+:root[data-glass='on'] .app-bottom,
+:root[data-glass='on'] .md-card {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-low) var(--glass-alpha),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+}
+
+/* 顶栏/底栏面板再叠一层半透明白提升玻璃感（深色下无副作用） */
+:root[data-glass='on'] .topbar,
+:root[data-glass='on'] .app-bottom,
+:root[data-glass='on'] .toolbar {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* 内容区吸顶工具栏：比默认更强、且沿用所设参数 */
+:root[data-glass='on'] .toolbar {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-low) var(--glass-alpha),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+}
+
+/* 文件卡片式元素（缩略图网格项）在玻璃态下保持轻微透明并模糊 */
+:root[data-glass='on'] .grid-card {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-low) var(--glass-alpha),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.6)) saturate(140%);
+  backdrop-filter: blur(calc(var(--glass-blur) * 0.6)) saturate(140%);
+}
+
+/* 玻璃表面上的悬浮/悬停态仍保持可辨识 */
+:root[data-glass='on'] .md-card--hover:hover {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container) var(--glass-alpha),
+    transparent
+  );
+}
+
+/* 性能提示：无需为纯装饰小元素开启 */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-glass='on'] .grid-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ============================================================
+   设置 / 大文件分析 / 预览 独立页面 + 各类浮层（对话框、下拉菜单、
+   popover、消息 toast 等）的统一玻璃化。
+   任一生效开关（毛玻璃 data-glass 或背景图 data-bg）开启即生效：
+   - 页面头/底与主界面 topbar / app-bottom 观感一致
+   - naive-ui 与自定义浮层做半透明 + 背景模糊
+   （壁纸是否透出由 background.css 决定）
+   ============================================================ */
+
+/* 独立页面的头 / 底 */
+:is(:root[data-glass='on'], :root[data-bg='on']) .settings-head,
+:is(:root[data-glass='on'], :root[data-bg='on']) .analyze-head,
+:is(:root[data-glass='on'], :root[data-bg='on']) .preview-head,
+:is(:root[data-glass='on'], :root[data-bg='on']) .preview-foot {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-low) var(--glass-alpha, 60%),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+}
+
+/* naive-ui 浮层表面：卡片式对话框 / 对话框 / popover / 下拉菜单 / 选择菜单 / 消息提示 */
+:is(:root[data-glass='on'], :root[data-bg='on']) .toolbar {
+  border-radius: 16px;
+}
+
+/* naive-ui 浮层表面：卡片式对话框 / 对话框 / popover / 下拉菜单 / 选择菜单 / 消息提示 */
+:is(:root[data-glass='on'], :root[data-bg='on']) .n-card,
+:is(:root[data-glass='on'], :root[data-bg='on']) .n-dialog,
+:is(:root[data-glass='on'], :root[data-bg='on']) .n-popover,
+:is(:root[data-glass='on'], :root[data-bg='on']) .n-dropdown-menu,
+:is(:root[data-glass='on'], :root[data-bg='on']) .n-base-select-menu,
+:is(:root[data-glass='on'], :root[data-bg='on']) .n-message {
+  background: color-mix(
+    in srgb,
+    var(--n-color, var(--md-sys-color-surface-container-high)) 88%,
+    transparent
+  ) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+}
+
+/* 右上角自定义 toast */
+:is(:root[data-glass='on'], :root[data-bg='on']) .toast {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-high) 90%,
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur, 16px)) saturate(150%);
+}
+
+/* Markdown 渲染容器：阅读区玻璃化（与页面头/底、内容区观感一致） */
+:is(:root[data-glass='on'], :root[data-bg='on']) .md-viewer {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-low) var(--glass-alpha, 60%),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+  border-radius: var(--md-shape-card, 24px);
+}
+
+/* ------------------------------------------------------------
+   Markdown 阅读面板内的内容容器：代码块 / 行内代码 / 引用 /
+   表格单元格，以及文本 / 代码预览的内容面板。
+   一律遵循毛玻璃开关与强度（--glass-alpha / --glass-blur）。
+   仅把“容器表面”改为半透明玻璃；容器内的文字/高亮色保持不变。
+   ------------------------------------------------------------ */
+:is(:root[data-glass='on'], :root[data-bg='on']) .md-viewer .md-content :is(pre, blockquote, th, td) {
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+}
+
+/* 代码块：保持深色底以免代码文字（浅色高亮）发灰，其余容器用主题色半透明 */
+:is(:root[data-glass='on'], :root[data-bg='on']) .md-viewer .md-content pre {
+  background: color-mix(
+    in srgb,
+    #0d1117 calc(var(--glass-alpha, 60%) + 22%),
+    transparent
+  );
+}
+
+:is(:root[data-glass='on'], :root[data-bg='on']) .md-viewer .md-content code {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-high) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+
+:is(:root[data-glass='on'], :root[data-bg='on']) .md-viewer .md-content pre code {
+  background: transparent;
+}
+
+:is(:root[data-glass='on'], :root[data-bg='on']) .md-viewer .md-content blockquote {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-primary-container) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+
+:is(:root[data-glass='on'], :root[data-bg='on']) .md-viewer .md-content th,
+:is(:root[data-glass='on'], :root[data-bg='on']) .md-viewer .md-content td {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-high) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+
+/* 文本预览面板 */
+:is(:root[data-glass='on'], :root[data-bg='on']) .text-viewer .text-pre {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-low) var(--glass-alpha, 60%),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+}
+
+:is(:root[data-glass='on'], :root[data-bg='on']) .text-viewer :is(.lang-badge, .enc-hint, .truncate-note) {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-high) var(--glass-alpha, 60%),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+}
+
+/* 代码预览面板 */
+:is(:root[data-glass='on'], :root[data-bg='on']) .code-viewer .code-body {
+  background: color-mix(
+    in srgb,
+    #0d1117 calc(var(--glass-alpha, 60%) + 22%),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+}
+
+:is(:root[data-glass='on'], :root[data-bg='on']) .code-viewer .lang-badge {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-primary-container) var(--glass-alpha, 60%),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+}
+
+/* ------------------------------------------------------------
+   独立页面 / 主界面里的容器型小表面：设置项、侧栏导航、顶栏
+   搜索、搜索浮层筛选、分析页图例等。均随毛玻璃开关与强度把
+   底色改为半透明（其下层即已模糊的玻璃面板，无需各自再模糊）。
+   ------------------------------------------------------------ */
+
+/* --- 侧栏导航 --- */
+:is(:root[data-glass='on'], :root[data-bg='on']) .nav-item:hover,
+:is(:root[data-glass='on'], :root[data-bg='on']) .nav-item.active {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-high) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+:is(:root[data-glass='on'], :root[data-bg='on']) .disk-meter-track {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-highest) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+
+/* --- 顶栏搜索触发框 / 快捷键胶囊 --- */
+:is(:root[data-glass='on'], :root[data-bg='on']) .search-trigger {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-low) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+:is(:root[data-glass='on'], :root[data-bg='on']) .search-trigger:hover {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+:is(:root[data-glass='on'], :root[data-bg='on']) .search-trigger kbd {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-high) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+
+/* --- 设置页 --- */
+:is(:root[data-glass='on'], :root[data-bg='on']) .tab-item:hover {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-high) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+:is(:root[data-glass='on'], :root[data-bg='on']) .tab-item.on {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-secondary-container) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+:is(:root[data-glass='on'], :root[data-bg='on']) .settings-page :is(.exclude-area, .accent-swatch, .pwd-input) {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-low) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+:is(:root[data-glass='on'], :root[data-bg='on']) .bg-methods {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-high) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+:is(:root[data-glass='on'], :root[data-bg='on']) .method-tab:hover {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-highest) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+:is(:root[data-glass='on'], :root[data-bg='on']) .method-tab.on {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+:is(:root[data-glass='on'], :root[data-bg='on']) .tunnel-hint {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-primary-container) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+
+/* --- 统一下拉框（M3Select）：触发器 + 浮层菜单 --- */
+:is(:root[data-glass='on'], :root[data-bg='on']) .m3-select-trigger,
+:is(:root[data-glass='on'], :root[data-bg='on']) .m3-select-menu {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-high) var(--glass-alpha, 60%),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(150%);
+}
+
+/* --- 搜索浮层 --- */
+:is(:root[data-glass='on'], :root[data-bg='on']) .search-overlay :is(.clear-btn:hover, .history-clear:hover) {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-high) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+:is(:root[data-glass='on'], :root[data-bg='on']) .filter-chip.on {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-secondary-container) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+:is(:root[data-glass='on'], :root[data-bg='on']) .search-overlay :is(.engine-badge, .match-badge, .result-name mark) {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-primary-container) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+:is(:root[data-glass='on'], :root[data-bg='on']) .history-del:hover {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-error-container) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+
+/* --- 大文件分析页 --- */
+:is(:root[data-glass='on'], :root[data-bg='on']) .ring-hole {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-low) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+:is(:root[data-glass='on'], :root[data-bg='on']) .analyze-page :is(.legend-row:hover, .list-row:hover) {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-high) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+:is(:root[data-glass='on'], :root[data-bg='on']) .row-bar-wrap {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-highest) var(--glass-alpha, 60%),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(:root[data-glass='on'], :root[data-bg='on']) .settings-head,
+  :is(:root[data-glass='on'], :root[data-bg='on']) .analyze-head,
+  :is(:root[data-glass='on'], :root[data-bg='on']) .preview-head,
+  :is(:root[data-glass='on'], :root[data-bg='on']) .preview-foot,
+  :is(:root[data-glass='on'], :root[data-bg='on']) .md-viewer,
+  :is(:root[data-glass='on'], :root[data-bg='on']) .toolbar,
+  :is(:root[data-glass='on'], :root[data-bg='on']) .n-card,
+  :is(:root[data-glass='on'], :root[data-bg='on']) .n-dialog,
+  :is(:root[data-glass='on'], :root[data-bg='on']) .n-popover,
+  :is(:root[data-glass='on'], :root[data-bg='on']) .n-dropdown-menu,
+  :is(:root[data-glass='on'], :root[data-bg='on']) .n-base-select-menu,
+  :is(:root[data-glass='on'], :root[data-bg='on']) .n-message,
+  :is(:root[data-glass='on'], :root[data-bg='on']) .toast {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

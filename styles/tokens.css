@@ -1,0 +1,85 @@
+/* ============================================================
+   M3 (Material 3 Expressive) Design Tokens — Light
+   Source color: #6750A4 (开发阶段固定品牌色)
+   ============================================================ */
+:root {
+  /* Primary */
+  --md-sys-color-primary: #6750a4;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #eaddff;
+  --md-sys-color-on-primary-container: #21005d;
+  --md-sys-color-inverse-primary: #d0bcff;
+
+  /* Secondary */
+  --md-sys-color-secondary: #625b71;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #e8def8;
+  --md-sys-color-on-secondary-container: #1d192b;
+
+  /* Tertiary */
+  --md-sys-color-tertiary: #7d5260;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #ffd8e4;
+  --md-sys-color-on-tertiary-container: #31111d;
+
+  /* Error */
+  --md-sys-color-error: #b3261e;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #f9dedc;
+  --md-sys-color-on-error-container: #410e0b;
+
+  /* Surface */
+  --md-sys-color-surface: #fef7ff;
+  --md-sys-color-on-surface: #1d1b20;
+  --md-sys-color-surface-variant: #e7e0ec;
+  --md-sys-color-on-surface-variant: #49454f;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f7f2fa;
+  --md-sys-color-surface-container: #f3edf7;
+  --md-sys-color-surface-container-high: #ece6f0;
+  --md-sys-color-surface-container-highest: #e6e0e9;
+  --md-sys-color-inverse-surface: #322f35;
+  --md-sys-color-inverse-on-surface: #f5eff7;
+
+  /* Outline */
+  --md-sys-color-outline: #79747e;
+  --md-sys-color-outline-variant: #cac4d0;
+
+  /* Fixed (v2 tone mapping) */
+  --md-sys-color-primary-fixed: #eaddff;
+  --md-sys-color-on-primary-fixed: #21005d;
+  --md-sys-color-surface-tint: #6750a4;
+
+  /* Semantic aliases */
+  --md-sys-color-background: var(--md-sys-color-surface);
+  --md-sys-color-on-background: var(--md-sys-color-on-surface);
+  --md-sys-color-surface-dim: #ded8e1;
+  --md-sys-color-surface-bright: #fef7ff;
+
+  /* Scrim */
+  --md-sys-color-scrim: #000000;
+
+  /* ============ 视觉参数（策划文档 3.3） ============ */
+  --md-shape-card: 28px;
+  --md-shape-button: 20px;
+  --md-shape-dialog: 28px;
+  --md-shape-sheet: 24px;
+  --md-shape-chip: 16px;
+  --md-shape-field: 12px;
+  --md-shape-small: 8px;
+
+  --md-touch-target: 48px;
+  --md-sidebar-width: 260px;
+  --md-topbar-height: 60px;
+  --md-bottombar-height: 30px;
+
+  /* 标准缓动 */
+  --md-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --md-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --md-ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+
+  /* 类型 */
+  --md-font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --md-font-code: 'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace;
+}

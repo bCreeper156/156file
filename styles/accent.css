@@ -1,0 +1,177 @@
+/* ============================================================
+   强调色主题（色系）
+   通过 <html data-accent="blue|red|pink|green|yellow"> 切换。
+   purple 为默认（不设置 data-accent，沿用 tokens.css 品牌色）。
+   需在 tokens.css / dark.css 之后引入，浅色与深色两套覆盖。
+   ============================================================ */
+
+/* 每个色系只覆写 primary/secondary 两个家族即可改观整体色系，
+   tertiary 家族与表面色保持相对中性，避免抢眼。 */
+
+/* ---------------- 蓝色系 ---------------- */
+:root[data-accent='blue'] {
+  --md-sys-color-primary: #0061a4;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #d1e4ff;
+  --md-sys-color-on-primary-container: #001d36;
+  --md-sys-color-inverse-primary: #a6cdff;
+  --md-sys-color-primary-fixed: #d1e4ff;
+  --md-sys-color-on-primary-fixed: #001d36;
+  --md-sys-color-surface-tint: #0061a4;
+  --md-sys-color-secondary: #535f70;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #d7e2f6;
+  --md-sys-color-on-secondary-container: #101c2b;
+}
+[data-theme='dark'][data-accent='blue'] {
+  --md-sys-color-primary: #a6cdff;
+  --md-sys-color-on-primary: #003258;
+  --md-sys-color-primary-container: #00497e;
+  --md-sys-color-on-primary-container: #d1e4ff;
+  --md-sys-color-inverse-primary: #0061a4;
+  --md-sys-color-surface-tint: #a6cdff;
+  --md-sys-color-secondary: #bdc8dc;
+  --md-sys-color-on-secondary: #273243;
+  --md-sys-color-secondary-container: #3d485a;
+  --md-sys-color-on-secondary-container: #d7e2f6;
+}
+
+/* ---------------- 红色系 ---------------- */
+:root[data-accent='red'] {
+  --md-sys-color-primary: #ba1a1a;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffdad6;
+  --md-sys-color-on-primary-container: #410002;
+  --md-sys-color-inverse-primary: #ffb4ab;
+  --md-sys-color-primary-fixed: #ffdad6;
+  --md-sys-color-on-primary-fixed: #410002;
+  --md-sys-color-surface-tint: #ba1a1a;
+  --md-sys-color-secondary: #77574c;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #f1dcd3;
+  --md-sys-color-on-secondary-container: #2c160c;
+}
+[data-theme='dark'][data-accent='red'] {
+  --md-sys-color-primary: #ffb4ab;
+  --md-sys-color-on-primary: #690005;
+  --md-sys-color-primary-container: #93000a;
+  --md-sys-color-on-primary-container: #ffdad6;
+  --md-sys-color-inverse-primary: #ba1a1a;
+  --md-sys-color-surface-tint: #ffb4ab;
+  --md-sys-color-secondary: #e3bfb1;
+  --md-sys-color-on-secondary: #402a21;
+  --md-sys-color-secondary-container: #5a4037;
+  --md-sys-color-on-secondary-container: #f1dcd3;
+}
+
+/* ---------------- 粉色系 ---------------- */
+:root[data-accent='pink'] {
+  --md-sys-color-primary: #b0138c;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffd8f0;
+  --md-sys-color-on-primary-container: #39002c;
+  --md-sys-color-inverse-primary: #ffa8e0;
+  --md-sys-color-primary-fixed: #ffd8f0;
+  --md-sys-color-on-primary-fixed: #39002c;
+  --md-sys-color-surface-tint: #b0138c;
+  --md-sys-color-secondary: #6f5b6c;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #f5dbf0;
+  --md-sys-color-on-secondary-container: #281828;
+}
+[data-theme='dark'][data-accent='pink'] {
+  --md-sys-color-primary: #ffa8e0;
+  --md-sys-color-on-primary: #580042;
+  --md-sys-color-primary-container: #8b0069;
+  --md-sys-color-on-primary-container: #ffd8f0;
+  --md-sys-color-inverse-primary: #b0138c;
+  --md-sys-color-surface-tint: #ffa8e0;
+  --md-sys-color-secondary: #d8bed4;
+  --md-sys-color-on-secondary: #3f2a3d;
+  --md-sys-color-secondary-container: #564056;
+  --md-sys-color-on-secondary-container: #f5dbf0;
+}
+
+/* ---------------- 绿色系 ---------------- */
+:root[data-accent='green'] {
+  --md-sys-color-primary: #2e7d32;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #a9f2ae;
+  --md-sys-color-on-primary-container: #002105;
+  --md-sys-color-inverse-primary: #67d07c;
+  --md-sys-color-primary-fixed: #a9f2ae;
+  --md-sys-color-on-primary-fixed: #002105;
+  --md-sys-color-surface-tint: #2e7d32;
+  --md-sys-color-secondary: #55604d;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #d9e6cf;
+  --md-sys-color-on-secondary-container: #141e0e;
+}
+[data-theme='dark'][data-accent='green'] {
+  --md-sys-color-primary: #67d07c;
+  --md-sys-color-on-primary: #003911;
+  --md-sys-color-primary-container: #0e5e2a;
+  --md-sys-color-on-primary-container: #a9f2ae;
+  --md-sys-color-inverse-primary: #2e7d32;
+  --md-sys-color-surface-tint: #67d07c;
+  --md-sys-color-secondary: #becab5;
+  --md-sys-color-on-secondary: #28332a;
+  --md-sys-color-secondary-container: #3e4a3c;
+  --md-sys-color-on-secondary-container: #d9e6cf;
+}
+
+/* ---------------- 黄色系 ---------------- */
+:root[data-accent='yellow'] {
+  --md-sys-color-primary: #8a5a00;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffe08e;
+  --md-sys-color-on-primary-container: #2a1a00;
+  --md-sys-color-inverse-primary: #ffdf7a;
+  --md-sys-color-primary-fixed: #ffe08e;
+  --md-sys-color-on-primary-fixed: #2a1a00;
+  --md-sys-color-surface-tint: #8a5a00;
+  --md-sys-color-secondary: #6e5e41;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #f8e7c2;
+  --md-sys-color-on-secondary-container: #251b05;
+}
+[data-theme='dark'][data-accent='yellow'] {
+  --md-sys-color-primary: #ffd666;
+  --md-sys-color-on-primary: #443100;
+  --md-sys-color-primary-container: #684700;
+  --md-sys-color-on-primary-container: #ffe08e;
+  --md-sys-color-inverse-primary: #8a5a00;
+  --md-sys-color-surface-tint: #ffd666;
+  --md-sys-color-secondary: #d0c4a6;
+  --md-sys-color-on-secondary: #37301e;
+  --md-sys-color-secondary-container: #4f4632;
+  --md-sys-color-on-secondary-container: #f8e7c2;
+}
+
+/* ------------------------------------------------------------
+   背景 / 表面整体随强调色着色（浅色、深色各一套）。
+   用 color-mix 把中性表面朝当前强调色 primary 混入少量色相，
+   一套规则即可适配所有 data-accent，避免逐色系重复写色板。
+   文字色（on-surface 等）保持中性，不影响可读性。
+   ------------------------------------------------------------ */
+:root[data-accent][data-theme='light'] {
+  --md-sys-color-surface-container-lowest: color-mix(in srgb, #ffffff 96%, var(--md-sys-color-primary));
+  --md-sys-color-surface: color-mix(in srgb, #fef7ff 94%, var(--md-sys-color-primary));
+  --md-sys-color-surface-container-low: color-mix(in srgb, #f7f2fa 92%, var(--md-sys-color-primary));
+  --md-sys-color-surface-container: color-mix(in srgb, #f3edf7 90%, var(--md-sys-color-primary));
+  --md-sys-color-surface-container-high: color-mix(in srgb, #ece6f0 88%, var(--md-sys-color-primary));
+  --md-sys-color-surface-container-highest: color-mix(in srgb, #e6e0e9 86%, var(--md-sys-color-primary));
+  --md-sys-color-surface-dim: color-mix(in srgb, #ded8e1 86%, var(--md-sys-color-primary));
+  --md-sys-color-surface-bright: color-mix(in srgb, #fef7ff 94%, var(--md-sys-color-primary));
+}
+
+:root[data-accent][data-theme='dark'] {
+  --md-sys-color-surface-container-lowest: color-mix(in srgb, #0f0d13 95%, var(--md-sys-color-primary));
+  --md-sys-color-surface: color-mix(in srgb, #141218 93%, var(--md-sys-color-primary));
+  --md-sys-color-surface-container-low: color-mix(in srgb, #1d1b20 92%, var(--md-sys-color-primary));
+  --md-sys-color-surface-container: color-mix(in srgb, #211f26 91%, var(--md-sys-color-primary));
+  --md-sys-color-surface-container-high: color-mix(in srgb, #2b2930 90%, var(--md-sys-color-primary));
+  --md-sys-color-surface-container-highest: color-mix(in srgb, #36343b 88%, var(--md-sys-color-primary));
+  --md-sys-color-surface-dim: color-mix(in srgb, #141218 93%, var(--md-sys-color-primary));
+  --md-sys-color-surface-bright: color-mix(in srgb, #3b383e 90%, var(--md-sys-color-primary));
+}
